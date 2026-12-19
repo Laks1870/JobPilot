@@ -36,10 +36,10 @@ public class ResumeResponse {
     public void setSkills(String skills) {
         this.skills = skills;
     }
-    public double getCgpa() {
+    public Double getCgpa() {
         return cgpa;
     }
-    public void setCgpa(double cgpa) {
+    public void setCgpa(Double cgpa) {
         this.cgpa = cgpa;
     }
     public String getProjects() {
@@ -54,10 +54,10 @@ public class ResumeResponse {
     public void setEducation(String education) {
         this.education = education;
     }
-    public int getExperienceYears() {
+    public Integer getExperienceYears() {
         return experienceYears;
     }
-    public void setExperienceYears(int experienceYears) {
+    public void setExperienceYears(Integer experienceYears) {
         this.experienceYears = experienceYears;
     }
     public String getFileName() {

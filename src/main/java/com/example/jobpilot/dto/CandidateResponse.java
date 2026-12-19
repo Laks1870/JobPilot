@@ -1,5 +1,7 @@
 package com.example.jobpilot.dto;
 
+import java.time.Instant;
+
 public class CandidateResponse {
 
     private Long id;
@@ -8,6 +10,8 @@ public class CandidateResponse {
 
 
     private String email;
+
+    private Instant createdAt;
 
     public Long getId() {
         return id;
@@ -26,5 +30,11 @@ public class CandidateResponse {
     }
     public void setEmail(String email) {
         this.email = email;
+    }
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
     }
 }
