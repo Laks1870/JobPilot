@@ -40,17 +40,17 @@ public class Job {
 
     private boolean active=true;
 
-    public Long getid() {
+    public Long getId() {
         return id;
     }
-    public void setid(Long id) {
+    public void setId(Long id) {
         this.id = id;
     }
-    public String getTtile() {
+    public String getTitle() {
         return title;
     }
-    public void setTtile(String ttile) {
-        this.title = ttile;
+    public void setTitle(String title) {
+        this.title = title;
     }
     public String getCompany() {
         return company;
@@ -88,7 +88,7 @@ public class Job {
     public void setSkills(String skills) {
         this.skills = skills;
     }
-    public Instant getcreatedAt() {
+    public Instant getPostedAt() {
         return postedAt;
     }
     public void setPostedAt(Instant postedAt) {
@@ -100,4 +100,17 @@ public class Job {
     public void setActive(boolean active) {
         this.active = active;
     }
+    public Long getSalaryMin() {
+        return salaryMin;
+    }
+    public void setSalaryMin(Long salaryMin) {
+        this.salaryMin = salaryMin;
+    }
+    public Long getSalaryMax() {
+        return salaryMax;
+    }
+    public void setSalaryMax(Long salaryMax) {
+        this.salaryMax = salaryMax;
+    }
+
 }
