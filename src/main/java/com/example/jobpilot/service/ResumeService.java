@@ -4,6 +4,7 @@ import com.example.jobpilot.dto.ResumeResponse;
 import com.example.jobpilot.entities.Candidate;
 import com.example.jobpilot.entities.Resume;
 import com.example.jobpilot.exception.CandidateNotFoundException;
+import com.example.jobpilot.exception.ResumeNotFoundException;
 import com.example.jobpilot.exception.ResumeParseException;
 import com.example.jobpilot.repository.CandidateRepository;
 import com.example.jobpilot.repository.ResumeRepository;
@@ -51,5 +52,11 @@ public class ResumeService {
         Resume saved=resumeRepository.save(resume);
         return ResumeMapper.toResponse(saved);
     }
-
+    @Transactional(readOnly = true)
+    public ResumeResponse getLatest(Long candidateId) {
+        return resumeRepository.findByCandidateIdAndActiveTrue(candidateId).stream()
+                .findFirst()
+                .map(ResumeMapper::toResponse)
+                .orElseThrow(() -> new ResumeNotFoundException(candidateId));
+    }
 }

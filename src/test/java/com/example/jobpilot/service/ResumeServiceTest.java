@@ -4,6 +4,7 @@ import com.example.jobpilot.dto.ResumeResponse;
 import com.example.jobpilot.entities.Candidate;
 import com.example.jobpilot.entities.Resume;
 import com.example.jobpilot.exception.CandidateNotFoundException;
+import com.example.jobpilot.exception.ResumeNotFoundException;
 import com.example.jobpilot.exception.ResumeParseException;
 import com.example.jobpilot.repository.CandidateRepository;
 import com.example.jobpilot.repository.ResumeRepository;
@@ -95,5 +96,23 @@ public class ResumeServiceTest {
         resumeService.upload(1L, "cv2.pdf", dummyStream());
 
         assertFalse(old.isActive());
+    }
+    @Test
+    void getLatestReturnsActiveResume() {
+        Resume r = new Resume();
+        r.setId(5L);
+        r.setFileName("cv.pdf");
+        when(resumeRepository.findByCandidateIdAndActiveTrue(1L)).thenReturn(List.of(r));
+
+        ResumeResponse res = resumeService.getLatest(1L);
+
+        assertEquals(5L, res.getId());
+    }
+
+    @Test
+    void getLatestThrowsWhenNoResume() {
+        when(resumeRepository.findByCandidateIdAndActiveTrue(1L)).thenReturn(List.of());
+
+        assertThrows(ResumeNotFoundException.class, () -> resumeService.getLatest(1L));
     }
 }

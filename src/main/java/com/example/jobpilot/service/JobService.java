@@ -2,11 +2,14 @@ package com.example.jobpilot.service;
 
 import com.example.jobpilot.dto.JobDetailResponse;
 import com.example.jobpilot.dto.JobRequest;
+import com.example.jobpilot.dto.JobSummaryResponse;
 import com.example.jobpilot.entities.Job;
 import com.example.jobpilot.exception.JobNotFoundException;
 import com.example.jobpilot.mapper.JobMapper;
 import com.example.jobpilot.repository.JobRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class JobService {
@@ -28,5 +31,21 @@ public class JobService {
         Job job = jobRepository.findById(id)
                 .orElseThrow(() -> new JobNotFoundException(id));
         return JobMapper.toDetail(job);
+    }
+    public List<JobSummaryResponse> search(Boolean remote, String location) {
+        boolean hasLocation = location != null && !location.isBlank();
+
+        List<Job> jobs;
+        if (remote != null && hasLocation) {
+            jobs = jobRepository.findByRemoteAndLocationIgnoreCaseAndActiveTrue(remote, location.trim());
+        } else if (remote != null) {
+            jobs = jobRepository.findByRemoteAndActiveTrue(remote);
+        } else if (hasLocation) {
+            jobs = jobRepository.findByLocationIgnoreCaseAndActiveTrue(location.trim());
+        } else {
+            jobs = jobRepository.findByActiveTrue();
+        }
+
+        return jobs.stream().map(JobMapper::toSummary).toList();
     }
 }

@@ -2,6 +2,7 @@ package com.example.jobpilot.service;
 
 import com.example.jobpilot.dto.JobDetailResponse;
 import com.example.jobpilot.dto.JobRequest;
+import com.example.jobpilot.dto.JobSummaryResponse;
 import com.example.jobpilot.entities.Job;
 import com.example.jobpilot.exception.JobNotFoundException;
 import com.example.jobpilot.repository.JobRepository;
@@ -11,6 +12,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
@@ -56,5 +58,28 @@ public class JobServiceTest {
 
         assertThrows(JobNotFoundException.class, () -> jobService.getById(99L));
     }
+    @Test
+    void searchWithNoFiltersReturnsAllActive() {
+        Job job = new Job();
+        job.setId(1L);
+        job.setTitle("Backend Engineer");
+        job.setCompany("Google");
+        when(jobRepository.findByActiveTrue()).thenReturn(List.of(job));
 
+        List<JobSummaryResponse> result = jobService.search(null, null);
+
+        assertEquals(1, result.size());
+        assertEquals("Backend Engineer", result.get(0).getTitle());
+    }
+
+    @Test
+    void searchWithRemoteAndLocationUsesCombinedQuery() {
+        when(jobRepository.findByRemoteAndLocationIgnoreCaseAndActiveTrue(true, "Delhi"))
+                .thenReturn(List.of());
+
+        jobService.search(true, " Delhi ");
+
+        verify(jobRepository).findByRemoteAndLocationIgnoreCaseAndActiveTrue(true, "Delhi");
+        verify(jobRepository, never()).findByActiveTrue();
+    }
 }
