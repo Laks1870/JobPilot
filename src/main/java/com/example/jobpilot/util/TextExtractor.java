@@ -14,7 +14,7 @@ import java.io.InputStream;
 @Component
 public class TextExtractor {
 
-    public String extract(InputStream in) throws IOException, TikaException, SAXException {
+    public  String extract(InputStream in) throws IOException, TikaException, SAXException {
 
         BodyContentHandler handler = new BodyContentHandler(-1);
         new AutoDetectParser().parse(in, handler, new Metadata(), new ParseContext());

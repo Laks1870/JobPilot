@@ -2,6 +2,7 @@ package com.example.jobpilot.entities;
 
 import jakarta.persistence.*;
 
+import java.io.InputStream;
 import java.time.Instant;
 
 @Entity
