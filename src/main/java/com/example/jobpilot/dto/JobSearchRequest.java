@@ -2,9 +2,11 @@ package com.example.jobpilot.dto;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 
 public class JobSearchRequest {
 
+    @NotBlank
     private String queryText;
 
     private Boolean remote;
@@ -25,10 +27,10 @@ public class JobSearchRequest {
     public void setQueryText(String queryText) {
         this.queryText = queryText;
     }
-    public boolean isRemote() {
+    public Boolean isRemote() {
         return remote;
     }
-    public void setRemote(boolean remote) {
+    public void setRemote(Boolean remote) {
         this.remote = remote;
     }
     public String getLocation() {
