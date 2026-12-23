@@ -5,12 +5,13 @@ import org.junit.jupiter.api.Test;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.anyLong;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -81,5 +82,19 @@ public class EmbeddingServiceTest {
         service.embedJob(j);
 
         verify(jdbc).update(anyString(), anyString(), anyLong());
+    }
+    @Test void embedBatchWritesAllVectors() {
+        when(model.embed(anyList())).thenReturn(List.of(new float[768], new float[768]));
+        Job a = new Job(); a.setId(1L); a.setTitle("a");
+        Job b = new Job(); b.setId(2L); b.setTitle("b");
+        assertEquals(2, service.embedBatch(List.of(a, b)));
+        verify(jdbc).batchUpdate(anyString(), anyList());
+    }
+
+    @Test void embedBatchRejectsSizeMismatch() {
+        when(model.embed(anyList())).thenReturn(List.of(new float[768]));
+        Job a = new Job(); a.setId(1L); a.setTitle("a");
+        Job b = new Job(); b.setId(2L); b.setTitle("b");
+        assertThrows(IllegalStateException.class, () -> service.embedBatch(List.of(a, b)));
     }
 }

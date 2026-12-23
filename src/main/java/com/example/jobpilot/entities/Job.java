@@ -40,6 +40,9 @@ public class Job {
 
     private boolean active=true;
 
+    @Column(unique = true)
+    private Long externalId;
+
     public Long getId() {
         return id;
     }
@@ -112,5 +115,10 @@ public class Job {
     public void setSalaryMax(Long salaryMax) {
         this.salaryMax = salaryMax;
     }
-
+    public Long getExternalId() {
+        return externalId;
+    }
+    public void setExternalId(Long externalId) {
+        this.externalId = externalId;
+    }
 }

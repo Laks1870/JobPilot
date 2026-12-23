@@ -8,6 +8,7 @@ import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -17,7 +18,9 @@ public class EmbeddingService {
 
     private static final int DIMENSIONS = 768;
     private static final int MAX_DESCRIPTION_CHARS = 2000;
-    private static final int BATCH_SIZE = 50;
+    private static final int BATCH_SIZE = 32;
+    private  int batchSize = 0;
+
     private EmbeddingModel embeddingModel;
     private JdbcTemplate jdbcTemplate;
     private JobRepository jobRepository;
@@ -25,6 +28,7 @@ public class EmbeddingService {
         this.jdbcTemplate = jdbcTemplate;
         this.jobRepository = jobRepository;
         this.embeddingModel = embeddingModel;
+        this.batchSize=batchSize;
     }
     public static String buildJobText(Job job){
         StringBuilder sb=new StringBuilder();
@@ -59,7 +63,7 @@ public class EmbeddingService {
     public float[] embedText(String text){
         float[] vector=embeddingModel.embed(text);
         if(vector.length!=DIMENSIONS){
-            throw new IllegalStateException("Expected"+ DIMENSIONS +" dimensions but model returned "+vector.length);
+            throw new IllegalStateException("Expected "+ DIMENSIONS +" dimensions but model returned "+vector.length);
         }
         return vector;
     }
@@ -78,13 +82,14 @@ public class EmbeddingService {
 
         for(int i=0; i<ids.size();i+=BATCH_SIZE){
             List<Long>chunk=ids.subList(i,Math.min(i+BATCH_SIZE, ids.size()));
-            for(Job job :jobRepository.findAllById(chunk)){
-                try{
-                    embedJob(job);
-                    embedded++;
-                }catch(RuntimeException e){
-                    failed++;
-                    log.warn("Embedding failed for job {}: {}",job.getId(),e.getMessage());
+            List<Job> jobs = jobRepository.findAllById(chunk);
+            try {
+                embedded += embedBatch(jobs);
+            } catch (RuntimeException e) {
+                log.warn("Batch failed, retrying one by one: {}", e.getMessage());
+                for (Job job : jobs) {
+                    try { embedJob(job); embedded++; }
+                    catch (RuntimeException ex) { failed++; log.warn("Job {} failed: {}", job.getId(), ex.getMessage()); }
                 }
             }
         }
@@ -92,5 +97,25 @@ public class EmbeddingService {
         double rate=seconds>0 ? embedded/seconds:0;
         log.info("Embedded {} jobs, {} failed, {} jobs/sec", embedded, failed, String.format("%.2f", rate));
         return new EmbedResult(embedded,failed,rate);
+    }
+    public int  embedBatch(List<Job> jobs){
+        if(jobs.isEmpty()){
+            return 0;
+        }
+        List<String>texts=jobs.stream().map(EmbeddingService::buildJobText).toList();
+        List<float[]>vectors=embeddingModel.embed(texts);
+        if(vectors.size()!=jobs.size()) {
+            throw new IllegalStateException("Sent " + jobs.size() + "texts but got" + vectors.size() + "vectors");
+        }
+        List<Object[]> args=new ArrayList<>();
+        for(int i=0; i<jobs.size(); i++){
+            float[]v=vectors.get(i);
+            if(v.length!=DIMENSIONS){
+                throw new IllegalStateException("Expected " + DIMENSIONS + " dimensions but got " + v.length);
+            }
+            args.add(new Object[]{toVectorLiteral(v),jobs.get(i).getId()});
+        }
+        jdbcTemplate.batchUpdate("UPDATE jobs SET embedding = ?::vector WHERE id = ?", args);
+        return jobs.size();
     }
 }
