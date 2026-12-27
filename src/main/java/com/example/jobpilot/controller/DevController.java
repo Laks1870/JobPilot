@@ -4,7 +4,6 @@ import com.example.jobpilot.dto.JobSearchRequest;
 import com.example.jobpilot.dto.ResumeProfile;
 import com.example.jobpilot.dto.SearchHit;
 import com.example.jobpilot.service.*;
-import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
