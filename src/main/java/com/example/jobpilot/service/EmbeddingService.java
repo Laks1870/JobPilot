@@ -1,5 +1,6 @@
 package com.example.jobpilot.service;
 
+import com.example.jobpilot.dto.SearchHit;
 import com.example.jobpilot.entities.Job;
 import com.example.jobpilot.repository.JobRepository;
 import org.slf4j.Logger;
