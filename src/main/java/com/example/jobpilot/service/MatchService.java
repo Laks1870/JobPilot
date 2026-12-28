@@ -30,7 +30,7 @@ public class MatchService {
                 .orElseThrow(() -> new ResumeNotFoundException(candidateId));
         Job job=jobRepository.findById(jobId).orElseThrow(()-> new JobNotFoundException(jobId));
         MatchResponse matchResponse = compare(resume.getSkills(),job.getSkills());
-        matchResponse.setId(jobId);
+        matchResponse.setJobId(jobId);
         return matchResponse;
     }
     static MatchResponse compare(String resumeSkills, String jobSkills) {

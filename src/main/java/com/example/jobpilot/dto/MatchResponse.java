@@ -3,25 +3,25 @@ package com.example.jobpilot.dto;
 import java.util.List;
 
 public class MatchResponse {
-    private Long id;
+    private Long jobid;
 
-    private int Score;
+    private int score;
 
     private List<String> matchedSkills;
 
     private List<String> missingSkills;
 
-    public Long getId() {
-        return id;
+    public Long getJobId() {
+        return jobid;
     }
-    public void setId(Long id) {
-        this.id = id;
+    public void setJobId(Long id) {
+        this.jobid = id;
     }
     public int getScore() {
-        return Score;
+        return score;
     }
     public void setScore(int score) {
-        Score = score;
+        this.score = score;
     }
     public List<String> getMatchedSkills() {
         return matchedSkills;

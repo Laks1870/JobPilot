@@ -70,7 +70,7 @@ public class MatchServiceTest {
 
         MatchResponse res = matchService.match(1L, 7L);
 
-        assertEquals(7L, (long) res.getId());
+        assertEquals(7L, (long) res.getJobId());
         assertEquals(50, res.getScore());
         assertEquals(List.of("java"), res.getMatchedSkills());
     }
