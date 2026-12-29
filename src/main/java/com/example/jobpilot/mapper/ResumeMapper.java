@@ -1,12 +1,11 @@
 package com.example.jobpilot.mapper;
 
 import com.example.jobpilot.dto.ResumeResponse;
-import com.example.jobpilot.entities.Resume;
 
 public class ResumeMapper {
     private ResumeMapper() {}
 
-    public static ResumeResponse toResponse(Resume resume) {
+    public static ResumeResponse toResponse(ResumeResponse resume) {
         ResumeResponse res = new ResumeResponse();
         res.setId(resume.getId());
         res.setSkills(resume.getSkills());

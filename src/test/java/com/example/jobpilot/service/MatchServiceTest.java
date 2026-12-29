@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
@@ -29,6 +30,8 @@ public class MatchServiceTest {
     JobRepository jobRepository;
     @InjectMocks
     MatchService matchService;
+    @Spy
+    SkillExtractor skillExtractor = new SkillExtractor(List.of("Java", "SQL", "Kafka", "Spring Boot|springboot"));
     @Test
     void fullMatchScores100() {
         assertEquals(100, MatchService.compare("Java, Spring", "java,spring").getScore());
@@ -73,6 +76,20 @@ public class MatchServiceTest {
         assertEquals(7L, (long) res.getJobId());
         assertEquals(50, res.getScore());
         assertEquals(List.of("java"), res.getMatchedSkills());
+    }
+    @Test void resumeAliasMatchesCanonicalJobSkill() {
+        Resume resume = new Resume();
+        resume.setSkills("springboot, Java");
+        Job job = new Job();
+        job.setId(7L);
+        job.setSkills("Spring Boot, Kafka");
+        when(resumeRepository.findByCandidateIdAndActiveTrue(1L)).thenReturn(List.of(resume));
+        when(jobRepository.findById(7L)).thenReturn(Optional.of(job));
+
+        MatchResponse res = matchService.match(1L, 7L);
+
+        assertEquals(List.of("spring boot"), res.getMatchedSkills());
+        assertEquals(50, res.getScore());
     }
 }
 

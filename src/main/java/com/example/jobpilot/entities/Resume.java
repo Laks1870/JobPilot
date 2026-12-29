@@ -1,5 +1,6 @@
 package com.example.jobpilot.entities;
 
+import com.example.jobpilot.dto.ResumeResponse;
 import jakarta.persistence.*;
 
 import java.io.InputStream;
@@ -7,7 +8,7 @@ import java.time.Instant;
 
 @Entity
 @Table(name="resumes")
-public class Resume {
+public class Resume extends ResumeResponse {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

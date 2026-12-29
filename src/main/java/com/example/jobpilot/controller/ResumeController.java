@@ -2,7 +2,7 @@ package com.example.jobpilot.controller;
 
 import com.example.jobpilot.dto.ResumeResponse;
 import com.example.jobpilot.exception.ResumeParseException;
-import com.example.jobpilot.repository.ResumeRepository;
+import com.example.jobpilot.service.ResumeIntakeService;
 import com.example.jobpilot.service.ResumeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,8 +16,10 @@ import java.io.InputStream;
 @RequestMapping("/candidates/{candidateId}/resume")
 public class ResumeController {
     private final ResumeService resumeService;
-    public ResumeController(ResumeService resumeService) {
+    private final ResumeIntakeService resumeIntakeService;
+    public ResumeController(ResumeService resumeService, ResumeIntakeService resumeIntakeService) {
         this.resumeService = resumeService;
+        this.resumeIntakeService = resumeIntakeService;
     }
     @PostMapping
     public ResponseEntity<ResumeResponse> upload(@PathVariable Long candidateId, @RequestParam("file") MultipartFile file){
@@ -29,14 +31,14 @@ public class ResumeController {
             throw new IllegalArgumentException("Only pdf files are supported");
         }
         try(InputStream in=file.getInputStream()){
-            ResumeResponse saved=resumeService.upload(candidateId,name,in);
+            ResumeResponse saved=resumeIntakeService.uploadAndParse(candidateId,name,in);
             return ResponseEntity.status(HttpStatus.CREATED).body(saved);
         } catch (IOException e){
             throw new ResumeParseException("Could not read the uploaded file",e);
         }
     }
     @GetMapping
-    public ResumeResponse getLatest(@PathVariable Long candidateIdId){
-        return resumeService.getLatest(candidateIdId);
+    public ResumeResponse getLatest(@PathVariable Long candidateId){
+        return resumeService.getLatest(candidateId);
     }
 }

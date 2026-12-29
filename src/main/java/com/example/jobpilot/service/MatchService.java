@@ -19,9 +19,11 @@ import java.util.List;
 public class MatchService {
     private ResumeRepository resumeRepository;
     private JobRepository jobRepository;
-    public MatchService(ResumeRepository resumeRepository, JobRepository jobRepository) {
+    private final SkillExtractor skillExtractor;
+    public MatchService(ResumeRepository resumeRepository, JobRepository jobRepository, SkillExtractor skillExtractor) {
         this.resumeRepository = resumeRepository;
         this.jobRepository = jobRepository;
+        this.skillExtractor = skillExtractor;
     }
     @Transactional(readOnly = true)
     public MatchResponse match(Long candidateId, Long jobId) {
@@ -29,9 +31,10 @@ public class MatchService {
                 .stream().findFirst()
                 .orElseThrow(() -> new ResumeNotFoundException(candidateId));
         Job job=jobRepository.findById(jobId).orElseThrow(()-> new JobNotFoundException(jobId));
-        MatchResponse matchResponse = compare(resume.getSkills(),job.getSkills());
-        matchResponse.setJobId(jobId);
-        return matchResponse;
+        String resumeSkills = String.join(", ", skillExtractor.extract(resume.getSkills()));
+        MatchResponse res = compare(resumeSkills, job.getSkills());
+        res.setJobId(jobId);
+        return res;
     }
     static MatchResponse compare(String resumeSkills, String jobSkills) {
         HashSet<String> have =parse(resumeSkills);

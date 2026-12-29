@@ -1,0 +1,116 @@
+# Programming
+Java
+JavaScript|js|ecmascript
+TypeScript
+Python
+C++|cpp
+C#|csharp
+Golang
+Rust
+Kotlin
+Scala
+PHP
+Ruby
+SQL
+Bash|shell scripting
+# Frameworks and libraries
+Spring Boot|springboot
+Spring Framework
+Hibernate
+React.js|reactjs|react js
+Angular|angularjs
+Vue.js|vuejs|vue js
+Node.js|nodejs|node js
+Django
+Flask
+FastAPI
+.NET|dotnet|asp net
+JUnit
+Selenium
+# Data
+PostgreSQL|postgres
+MySQL
+MongoDB
+Redis
+Kafka|apache kafka
+Elasticsearch|elastic search
+Snowflake
+Airflow|apache airflow
+Apache Spark|pyspark
+Hadoop
+Tableau
+Power BI|powerbi
+Pandas
+NumPy
+Scikit-learn|sklearn|scikit learn
+TensorFlow
+PyTorch
+Machine Learning
+Deep Learning
+NLP|natural language processing
+LLM|large language models
+ETL
+Data Analysis
+Data Modeling
+# Cloud and DevOps
+AWS|amazon web services
+Azure
+GCP|google cloud
+Docker
+Kubernetes|k8s
+Terraform
+Jenkins
+Git
+GitHub
+CI/CD|cicd|ci cd
+Linux
+REST API|rest apis|restful
+GraphQL
+Microservices|microservice
+Agile
+Scrum
+Jira
+# Business and office
+Microsoft Excel|ms excel|excel spreadsheets
+Microsoft Office|ms office|office 365
+PowerPoint
+Salesforce
+SAP
+Oracle
+QuickBooks
+Project Management
+PMP
+CRM
+SEO
+Google Analytics
+Customer Service
+Accounts Payable
+Accounts Receivable
+Payroll
+Budgeting
+Financial Reporting
+GAAP
+Recruiting
+Six Sigma
+# Healthcare
+RN|registered nurse
+LPN|licensed practical nurse
+CNA|certified nursing assistant
+BLS|basic life support
+ACLS
+PALS
+CPR
+ICU|intensive care
+EHR|electronic health records
+HIPAA
+Phlebotomy
+Patient Care
+Medication Administration
+# Logistics and trades
+CDL|commercial drivers license
+Hazmat|hazardous materials
+Forklift|fork lift
+Inventory Management
+OSHA
+Supply Chain
+Shipping and Receiving

@@ -1,6 +1,7 @@
 package com.example.jobpilot.controller;
 
 import com.example.jobpilot.dto.ResumeResponse;
+import com.example.jobpilot.service.ResumeIntakeService;
 import com.example.jobpilot.service.ResumeService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,15 +24,14 @@ class ResumeControllerTest {
 
     @Autowired
     MockMvc mockMvc;
+    @MockitoBean ResumeService resumeService;
     @MockitoBean
-    ResumeService resumeService;
-
-    @Test
-    void uploadReturns201() throws Exception {
+    ResumeIntakeService resumeIntakeService;
+    @Test void uploadReturns201() throws Exception {
         ResumeResponse res = new ResumeResponse();
         res.setId(5L);
         res.setFileName("cv.pdf");
-        when(resumeService.upload(eq(1L), eq("cv.pdf"), any(InputStream.class))).thenReturn(res);
+        when(resumeIntakeService.uploadAndParse(eq(1L), eq("cv.pdf"), any(InputStream.class))).thenReturn(res);
 
         MockMultipartFile file = new MockMultipartFile("file", "cv.pdf", "application/pdf", "bytes".getBytes());
 
