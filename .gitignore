@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+*.csv
+!eval/agent/answer_key.csv
+eval/pool*.tsv
+eval/agent/agent_eval_report_*.json
+eval/agent/check_results.csv
+eval/agent/__pycache__/

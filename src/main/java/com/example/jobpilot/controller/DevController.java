@@ -9,12 +9,13 @@ import org.springframework.web.bind.annotation.*;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 
 // TEMPORARY: for manual testing only. Delete this file before you commit.
 @RestController
 @RequestMapping ("/dev")
 public class DevController {
-
+    private final JobSkillService jobSkillService;
     private final ResumeProfileParser extractor;
     private final EmbeddingService embeddingService;
     private final JobSearchService vectorSearch;
@@ -28,7 +29,8 @@ public class DevController {
                          KeywordSearchService keywordSearch,
                          HybridSearchService hybridSearch,
                          PoolExporter poolExporter,
-                         EvalRunner evalRunner) {
+                         EvalRunner evalRunner,
+                         JobSkillService jobSkillService) {
         this.extractor = extractor;
         this.embeddingService = embeddingService;
         this.vectorSearch = vectorSearch;
@@ -36,6 +38,7 @@ public class DevController {
         this.hybridSearch = hybridSearch;
         this.poolExporter = poolExporter;
         this.evalRunner = evalRunner;
+        this.jobSkillService = jobSkillService;
     }
 
     // resume text in, structured profile out
@@ -75,5 +78,9 @@ public class DevController {
                 Path.of("C:/Users/xlaks/Downloads/jobpilot/jobpilot/eval/queries.txt"),
                 Path.of("C:/Users/xlaks/Downloads/jobpilot/jobpilot/eval/pool.tsv"));
         return rows + " rows written";
+    }
+    @PostMapping("/backfill-skills")
+    public Map<String, Integer> backfillSkills() {
+        return Map.of("updated", jobSkillService.backfill());
     }
 }
