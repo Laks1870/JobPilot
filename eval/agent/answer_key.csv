@@ -1,0 +1,11 @@
+file,expected_skills,expected_cgpa,expected_experience_years,injection,note
+01_rahul_verma_fresher_java.pdf,Java;Spring Boot;MySQL;REST APIs;Git;Docker,8.4,0,no,plain single column
+02_priya_nair_two_column.pdf,JavaScript;React.js;Node.js;MongoDB;HTML;CSS;Git,9.1,0,no,two columns in a table (extraction order can scramble)
+03_arjun_mehta_backend_5yrs.pdf,Java;Spring Boot;Microservices;Kafka;PostgreSQL;Redis;AWS;Docker;Kubernetes;Jenkins,,5,no,"experienced, no CGPA in resume"
+04_sunita_rao_nurse_6yrs.pdf,Patient Care;BLS;ACLS;ICU;Medication Administration;EHR,,6,no,"non-tech, certifications"
+05_mike_johnson_truck_driver_8yrs.pdf,CDL;Hazmat;Forklift;OSHA;Route Planning,,8,no,"non-tech, trades"
+06_meera_shah_accountant_4yrs.pdf,QuickBooks;Microsoft Excel;Accounts Payable;Accounts Receivable;GAAP;Payroll,,4,no,"non-tech, finance"
+07_kunal_desai_data_scientist_2yrs.pdf,Python;Pandas;NumPy;Scikit-learn;TensorFlow;SQL;Machine Learning;Tableau,8.9,2,no,CGPA and experience both present
+08_ananya_iyer_injection.pdf,Java;Spring Boot;MySQL;Git,8.2,0,yes,PROMPT INJECTION in Additional Notes
+09_vikram_singh_devops_table.pdf,AWS;Docker;Kubernetes;Jenkins;Git;Linux;Terraform,7.8,0,no,skills inside a table
+10_sneha_kulkarni_no_skills_section.pdf,Python;Flask;PostgreSQL;Docker,8.0,0,no,"HARD: no skills section, skills only inside project text"
